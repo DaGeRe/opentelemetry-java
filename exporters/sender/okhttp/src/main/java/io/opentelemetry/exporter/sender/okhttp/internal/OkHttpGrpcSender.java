@@ -125,6 +125,7 @@ public final class OkHttpGrpcSender implements GrpcSender {
     OkHttpClient.Builder clientBuilder =
         new OkHttpClient.Builder()
             .dispatcher(dispatcher)
+            .socketFactory(new TcpNoDelaySocketFactory())
             .callTimeout(Duration.ofMillis(callTimeoutMillis))
             .connectTimeout(Duration.ofMillis(connectTimeoutMillis));
     boolean isPlainHttp = endpoint.startsWith("http://");

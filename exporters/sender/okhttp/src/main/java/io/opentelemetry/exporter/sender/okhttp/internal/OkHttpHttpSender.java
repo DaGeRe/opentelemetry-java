@@ -104,6 +104,7 @@ public final class OkHttpHttpSender implements HttpSender {
     OkHttpClient.Builder builder =
         new OkHttpClient.Builder()
             .dispatcher(dispatcher)
+            .socketFactory(new TcpNoDelaySocketFactory())
             .connectTimeout(Duration.ofMillis(connectTimeoutMillis))
             .callTimeout(Duration.ofMillis(callTimeoutMillis));
 
